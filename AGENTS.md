@@ -26,8 +26,7 @@
 - Revisa `git status`: no deben aparecer `.venv/`, `__pycache__/`, cachés ni archivos generados.
 
 ## Archivos
-- Puedes modificar sin pedir confirmación `app/`, `tests/` y `docs/specs/`.
-- Para cualquier otro archivo (dependencias, configuración, CI, instrucciones, agentes), pide confirmación y explica el motivo.
+- Puedes modificar sin pedir confirmación `app/`, `tests/`, `docs/specs/`, `docs/pr/`, `docs/api.http` y `README.md`.
 
 ## Dependencias
 - No escribas versiones de memoria. Para añadir una dependencia: instálala con `.venv\Scripts\python -m pip install <paquete>`, consulta la versión instalada con `.venv\Scripts\python -m pip show <paquete>` y añádela con `==<versión>` a `requirements.txt` (producción) o `requirements-dev.txt` (desarrollo).
