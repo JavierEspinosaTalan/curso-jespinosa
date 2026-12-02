@@ -2,10 +2,10 @@
 
 from collections.abc import Iterator
 from datetime import datetime
-from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from httpx2 import Response
 
 from app.requests.repository import request_repository
 
@@ -17,7 +17,7 @@ def empty_repository() -> Iterator[None]:
     request_repository.clear()
 
 
-def assert_error_body(response: Any, status_code: int = 400) -> None:
+def assert_error_body(response: Response, status_code: int = 400) -> None:
     assert response.status_code == status_code
     body = response.json()
     assert isinstance(body, dict)
