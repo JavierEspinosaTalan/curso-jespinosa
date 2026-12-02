@@ -9,4 +9,111 @@ GET {{base}}/health
 ### Ruta inexistente (404 en JSON)
 GET {{base}}/does-not-exist
 
-### Añade aquí las peticiones de cada historia (crear, listar, filtrar, errores…)
+### H1 · Crear solicitud (201)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "Laptop",
+  "description": "Need a laptop for the new hire"
+}
+
+### H1 · Sin description: se acepta y devuelve "" (201)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "Access to CRM"
+}
+
+### H1 · Título con espacios externos: se guarda recortado (201)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "   New LaPtop   ",
+  "description": "Spaces around the title are removed"
+}
+
+### H1 · Mismo título repetido: se acepta con otro id (201)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "Laptop",
+  "description": "Second request with the same title"
+}
+
+### H1 · Error: falta title (400)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "description": "No title"
+}
+
+### H1 · Error: title vacío (400)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Empty title"
+}
+
+### H1 · Error: title solo con espacios (400)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "     ",
+  "description": "Whitespace-only title"
+}
+
+### H1 · Título de 100 caracteres: se acepta (201)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
+
+### H1 · Error: título de 101 caracteres (400)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
+
+### H1 · Error: JSON malformado (400)
+POST {{base}}/requests
+Content-Type: application/json
+
+{"title": "Broken"
+
+### H1 · Error: el cuerpo no es un objeto JSON (400)
+POST {{base}}/requests
+Content-Type: application/json
+
+["title"]
+
+### H1 · Error: title con tipo incorrecto (400)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": 123,
+  "description": "Title must be a string"
+}
+
+### H1 · Error: description con tipo incorrecto (400)
+POST {{base}}/requests
+Content-Type: application/json
+
+{
+  "title": "Valid title",
+  "description": 123
+}
+
+### Añade aquí las peticiones de las siguientes historias (listar, filtrar, errores…)
